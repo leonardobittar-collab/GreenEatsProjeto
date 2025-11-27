@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenEats - Cadastrar Produto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="/" class="logo">GreenEats</a>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/cadastro" class="nav-link active">Cadastrar Produto</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="form-card">
+            <h1 id="form-title">Cadastrar Novo Produto</h1>
+            <p class="form-subtitle">Preencha os dados do produto orgânico</p>
+
+            <div id="error-container" class="error-container" style="display: none;">
+                <h3>Erros de validação:</h3>
+                <ul id="error-list"></ul>
+            </div>
+
+            <div id="success-container" class="success-container" style="display: none;">
+                <p id="success-message"></p>
+            </div>
+
+            <form id="produto-form" onsubmit="return handleSubmit(event)">
+                <input type="hidden" id="produto-id" value="">
+                
+                <div class="form-group">
+                    <label for="titulo">Título *</label>
+                    <input 
+                        type="text" 
+                        id="titulo" 
+                        name="titulo" 
+                        placeholder="Ex: Maçã Orgânica"
+                        required
+                        minlength="5"
+                    >
+                    <span class="helper-text">Mínimo de 5 caracteres</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea 
+                        id="descricao" 
+                        name="descricao" 
+                        placeholder="Descreva o produto..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categoria">Categoria *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="Fruta">Fruta</option>
+                            <option value="Legume">Legume</option>
+                            <option value="Verdura">Verdura</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preco">Preço (R$) *</label>
+                        <input 
+                            type="number" 
+                            id="preco" 
+                            name="preco" 
+                            placeholder="0.00"
+                            step="0.01"
+                            min="0.01"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='/'">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span id="btn-text">Cadastrar Produto</span>
+                        <span id="btn-loading" style="display: none;">
+                            <div class="btn-spinner"></div>
+                            Salvando...
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const pathParts = window.location.pathname.split('/');
+            if (pathParts[1] === 'editar' && pathParts[2]) {
+                carregarProdutoParaEdicao(pathParts[2]);
+            }
+        });
+        
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
